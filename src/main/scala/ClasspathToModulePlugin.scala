@@ -240,7 +240,7 @@ object ClasspathToModulePlugin extends AutoPlugin:
 						val jdepsArgs = locally:
 							val builder = Vector.newBuilder[String]
 
-							builder += "--print-module-deps"
+							builder += "--list-deps"
 
 							if dependencyModulepath.value.nonEmpty then
 								given xsbti.FileConverter = conv
@@ -261,9 +261,10 @@ object ClasspathToModulePlugin extends AutoPlugin:
 						)
 
 						Using.resource(stream.readText(stream.key, "jdeps.out")): toolout =>
+							import scala.jdk.StreamConverters.*
 							val is = new java.io.StringWriter
 							toolout.transferTo(is)
-							is.toString.strip.split(",").to(Vector)
+							is.toString.lines.map(_.strip).toScala(Vector)
 
 					(requires1, opens1.to(Vector))
 
