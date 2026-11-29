@@ -339,7 +339,7 @@ object ClasspathToModulePlugin extends AutoPlugin:
 
 			classpathToModule / artifact := {
 				Defaults.artifactSetting.value
-					.withClassifier(Option("classpathToModule"))
+					.withClassifier(Option(s"classpathToModule-${config.name}"))
 					.withExtension("jar")
 			},
 			classpathToModule / artifactPath := Defaults.artifactPathSetting(classpathToModule / artifact).value,

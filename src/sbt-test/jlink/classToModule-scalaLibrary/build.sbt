@@ -15,7 +15,7 @@ lazy val dependent = project
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jlink_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"scalalibrarymodule_3-0.1.0-SNAPSHOT-classpathToModule.jar",
+				"scalalibrarymodule_3-0.1.0-SNAPSHOT-classpathToModule-compile.jar",
 				"dependent_3-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / jlink / fullModulepath).value
