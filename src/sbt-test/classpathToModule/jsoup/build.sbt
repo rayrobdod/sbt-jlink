@@ -3,6 +3,7 @@ lazy val toModules_jsr_305 = project
 	.enablePlugins(ClasspathToModulePlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		libraryDependencies += "com.google.code.findbugs" % "jsr305" % "3.0.2",
 		Compile / classpathToModuleModuleName := "org.jsr_305",
 		Test / classpathToModuleModuleName := "org.jsr_305",
@@ -14,6 +15,7 @@ lazy val toModules_jsoup = project
 	.dependsOn(toModules_jsr_305 % "modulepath->modulepath")
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		libraryDependencies += "org.jsoup" % "jsoup" % "1.15.4",
 	)
 	.settings(

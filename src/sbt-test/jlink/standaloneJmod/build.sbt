@@ -3,10 +3,11 @@ lazy val jlink_standaloneJmod = project
 	.enablePlugins(JlinkPlugin, JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jlink_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"jlink_standalonejmod_3-0.1.0-SNAPSHOT.jmod",
+				"jlink_standalonejmod-0.1.0-SNAPSHOT.jmod",
 			)
 			val modules = (Compile / jlink / fullModulepath).value
 			val actual = modules.map(_.data.name)

@@ -3,6 +3,7 @@ lazy val first = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 	)
 
@@ -12,6 +13,7 @@ lazy val second = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 	)
 
@@ -21,11 +23,12 @@ lazy val third = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_dependencyModulepath") := Def.uncached {
 			val expected = Seq(
-				"second_3-0.1.0-SNAPSHOT-modulepath.jar",
-				"first_3-0.1.0-SNAPSHOT-modulepath.jar",
+				"second-0.1.0-SNAPSHOT-modulepath.jar",
+				"first-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / dependencyModulepath).value
 			val actual = modules.map(_.data.name)
@@ -44,9 +47,9 @@ lazy val third = project
 		},
 		TaskKey[Unit]("verify_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"second_3-0.1.0-SNAPSHOT-modulepath.jar",
-				"first_3-0.1.0-SNAPSHOT-modulepath.jar",
-				"third_3-0.1.0-SNAPSHOT-modulepath.jar",
+				"second-0.1.0-SNAPSHOT-modulepath.jar",
+				"first-0.1.0-SNAPSHOT-modulepath.jar",
+				"third-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / fullModulepath).value
 			val actual = modules.map(_.data.name)

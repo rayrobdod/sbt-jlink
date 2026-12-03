@@ -3,6 +3,7 @@ lazy val jmod_headerfile = project
 	.enablePlugins(JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		Compile / jmod / jmodHeaderFiles ++= Def.uncached {
 			val conv = fileConverter.value
 			sbt.io.Path.contentOf((Compile / sourceDirectory).value / "headerfile").map: (file, dest) =>

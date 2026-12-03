@@ -3,6 +3,7 @@ lazy val scalaLibraryModule = project
 	.enablePlugins(ClasspathToModulePlugin)
 	.settings(
 		autoScalaLibrary := true,
+		crossPaths := false,
 		scalaVersion := "3.9.0",
 		TaskKey[Unit]("verify_classpathToModuleModuleInfo") := Def.uncached {
 			val actual = (Compile / classpathToModuleModuleInfo).value

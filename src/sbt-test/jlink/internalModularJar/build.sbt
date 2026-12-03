@@ -3,6 +3,7 @@ lazy val base = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 	)
 
@@ -12,11 +13,12 @@ lazy val dependent = project
 	.enablePlugins(JlinkPlugin, ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jlink_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"base_3-0.1.0-SNAPSHOT-modulepath.jar",
-				"dependent_3-0.1.0-SNAPSHOT-modulepath.jar",
+				"base-0.1.0-SNAPSHOT-modulepath.jar",
+				"dependent-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / jlink / fullModulepath).value
 			val actual = modules.map(_.data.name)

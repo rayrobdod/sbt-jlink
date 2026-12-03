@@ -3,6 +3,7 @@ lazy val jmod_manpage = project
 	.enablePlugins(JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		Compile / jmod / jmodManPages ++= Def.uncached {
 			val conv = fileConverter.value
 			sbt.io.Path.contentOf((Compile / sourceDirectory).value / "man").map: (file, dest) =>

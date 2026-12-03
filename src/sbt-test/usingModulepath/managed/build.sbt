@@ -3,6 +3,7 @@ lazy val dependent = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		libraryDependencies += "org.jsoup" % "jsoup" % "1.20.1" % Modulepath,
 		TaskKey[Unit]("verify_dependencyModulepath") := Def.uncached {
 			val expected = Seq(
@@ -35,7 +36,7 @@ lazy val dependent = project
 		},
 		TaskKey[Unit]("verify_fullClasspath") := Def.uncached {
 			val expected = Seq(
-				"dependent_3-0.1.0-SNAPSHOT.jar",
+				"dependent-0.1.0-SNAPSHOT.jar",
 			)
 			val modules = (Compile / fullClasspath).value
 			val actual = modules.map(_.data.name)

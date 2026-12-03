@@ -3,8 +3,8 @@
 
 > dependent/jlink
 
-$ exists target/out/jvm/scala-3.8.4/dependent/jlink/
-$ exists target/out/jvm/scala-3.8.4/dependent/jlink/release
+$ exists target/out/jvm/u/dependent/jlink/
+$ exists target/out/jvm/u/dependent/jlink/release
 > dependent/verify_jlink
 
 > dependent/jlinkRun

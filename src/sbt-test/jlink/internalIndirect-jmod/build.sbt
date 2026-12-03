@@ -3,6 +3,7 @@ lazy val first = project
 	.enablePlugins(JmodPlugin, ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 	)
 
@@ -12,6 +13,7 @@ lazy val second = project
 	.enablePlugins(ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 	)
 
@@ -21,12 +23,13 @@ lazy val third = project
 	.enablePlugins(JlinkPlugin, ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jlink_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"second_3-0.1.0-SNAPSHOT-modulepath.jar",
-				"first_3-0.1.0-SNAPSHOT.jmod",
-				"third_3-0.1.0-SNAPSHOT-modulepath.jar",
+				"second-0.1.0-SNAPSHOT-modulepath.jar",
+				"first-0.1.0-SNAPSHOT.jmod",
+				"third-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / jlink / fullModulepath).value
 			val actual = modules.map(_.data.name)

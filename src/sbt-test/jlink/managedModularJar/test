@@ -3,8 +3,8 @@
 
 > jlink
 
-$ exists target/out/jvm/scala-3.8.4/jlink_managedmodularjar/jlink/
-$ exists target/out/jvm/scala-3.8.4/jlink_managedmodularjar/jlink/release
+$ exists target/out/jvm/u/jlink_managedmodularjar/jlink/
+$ exists target/out/jvm/u/jlink_managedmodularjar/jlink/release
 > verify_jlink
 
 > jlinkRun

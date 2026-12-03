@@ -3,10 +3,11 @@ lazy val jlink_standaloneModularJar = project
 	.enablePlugins(JlinkPlugin, ModulepathPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jlink_fullModulepath") := Def.uncached {
 			val expected = Seq(
-				"jlink_standalonemodularjar_3-0.1.0-SNAPSHOT-modulepath.jar",
+				"jlink_standalonemodularjar-0.1.0-SNAPSHOT-modulepath.jar",
 			)
 			val modules = (Compile / jlink / fullModulepath).value
 			val actual = modules.map(_.data.name)

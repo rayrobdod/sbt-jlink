@@ -3,6 +3,7 @@ lazy val jmod_legalnotice = project
 	.enablePlugins(JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		Compile / jmod / jmodLegalNotices += Def.uncached {
 			val conv = fileConverter.value
 			conv.toVirtualFile(((baseDirectory).value / "LICENSE").toPath) -> "LICENSE"

@@ -3,6 +3,7 @@ lazy val jmod_classpathOnly = project
 	.enablePlugins(ModulepathPlugin, JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		exportToModulepath := true,
 		TaskKey[Unit]("verify_jmod") := Def.uncached {
 			import java.nio.file.*

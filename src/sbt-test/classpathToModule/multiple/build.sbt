@@ -5,6 +5,7 @@ lazy val combinedModule = project
 	.enablePlugins(ClasspathToModulePlugin)
 	.settings(
 		autoScalaLibrary := true,
+		crossPaths := false,
 		scalaVersion := "3.9.0",
 		libraryDependencies ++= Seq(
 			"org.typelevel" %% "cats-effect" % "3.7.1",

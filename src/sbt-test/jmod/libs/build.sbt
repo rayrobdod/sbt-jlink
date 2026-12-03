@@ -3,6 +3,7 @@ lazy val jmod_libs = project
 	.enablePlugins(JmodPlugin)
 	.settings(
 		autoScalaLibrary := false,
+		crossPaths := false,
 		Compile / jmod / jmodLibs ++= Def.uncached {
 			val conv = fileConverter.value
 			sbt.io.Path.contentOf((Compile / sourceDirectory).value / "native").map: (file, dest) =>
