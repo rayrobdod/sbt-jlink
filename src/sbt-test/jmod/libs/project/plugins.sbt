@@ -1,4 +1,3 @@
-/*
 {
   val pluginVersion = System.getProperty("plugin.version")
   if(pluginVersion == null) {
@@ -8,5 +7,3 @@
     addSbtPlugin("name.rayrobdod" % "sbt-jlink" % pluginVersion)
   }
 }
-*/
-addSbtPlugin("name.rayrobdod" % "sbt-jlink" % "0.0.0-SNAPSHOT")
